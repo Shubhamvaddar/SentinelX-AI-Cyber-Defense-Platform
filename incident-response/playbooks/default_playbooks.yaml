@@ -1,0 +1,29 @@
+playbooks:
+  - playbook_id: PB-BLOCK-IP
+    name: Block Offending Lab IP
+    action_type: block_lab_ip
+    requires_approval: true
+    target_type: ip
+    description: Blocks an offending IP address within the isolated lab firewall boundary. Refuses public or protected SOC IPs.
+    rollback_supported: true
+  - playbook_id: PB-ISOLATE-HOST
+    name: Isolate Lab Endpoint
+    action_type: isolate_lab_host
+    requires_approval: true
+    target_type: hostname
+    description: Marks a monitored lab endpoint as isolated and generates network quarantine commands. Refuses the primary SOC server.
+    rollback_supported: true
+  - playbook_id: PB-DISABLE-ACCOUNT
+    name: Disable Lab Test Account
+    action_type: disable_test_account
+    requires_approval: true
+    target_type: username
+    description: Locks a compromised lab test account. Refuses privileged OS accounts (root, administrator, system).
+    rollback_supported: true
+  - playbook_id: PB-COLLECT-DFIR
+    name: Preserve DFIR Evidence Bundle
+    action_type: preserve_forensic_bundle
+    requires_approval: false
+    target_type: incident_id
+    description: Captures canonical incident logs/alerts, computes SHA-256 digests, and records chain of custody.
+    rollback_supported: false

@@ -1,0 +1,26 @@
+id: SX-RULE-011
+title: Cloud IAM Privilege Escalation or Un-MFA Console Login
+status: stable
+description: Detects high-risk cloud audit events such as root/admin console login without MFA or IAM policy escalation.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.90
+mitre:
+  tactic: Initial Access
+  technique: T1078.004
+detection:
+  any_of:
+    - event_type:
+        in:
+          - cloud_iam_escalation
+          - cloud_unmfa_login
+          - cloud_public_bucket
+    - command_line:
+        contains_any:
+          - "AttachUserPolicy"
+          - "CreateAccessKey"
+          - "PutBucketPolicy"
+          - "AdministratorAccess"
+falsepositives:
+  - Break-glass cloud emergency procedure with change ticket

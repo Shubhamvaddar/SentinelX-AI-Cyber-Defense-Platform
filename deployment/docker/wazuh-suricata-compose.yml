@@ -1,0 +1,52 @@
+# Optional External SIEM & Network Sensor Stack (Wazuh + Suricata + Zeek)
+# Deploy on dedicated lab host/VM with >= 8 GB RAM and >= 30 GB free disk.
+# Isolated lab network definition prevents external routing from test containers.
+
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.9.2
+    hostname: wazuh.manager
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1514:1514"
+      - "127.0.0.1:1515:1515"
+      - "127.0.0.1:55000:55000"
+    volumes:
+      - ../../detection/rules/wazuh_local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+    networks:
+      - sentinelx-sensors
+
+  suricata:
+    image: jasonish/suricata:7.0
+    hostname: sentinelx-suricata
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_NICE
+    volumes:
+      - ../../collectors/network/suricata.yaml:/etc/suricata/suricata.yaml:ro
+      - ../../detection/rules/suricata_local.rules:/etc/suricata/rules/local.rules:ro
+      - sensor_logs:/var/log/suricata
+    networks:
+      - sentinelx-sensors
+
+  zeek:
+    image: zeek/zeek:lts
+    hostname: sentinelx-zeek
+    restart: unless-stopped
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ../../collectors/network/local.zeek:/opt/zeek/share/zeek/site/local.zeek:ro
+      - sensor_logs:/var/log/zeek
+    networks:
+      - sentinelx-sensors
+
+volumes:
+  sensor_logs:
+
+networks:
+  sentinelx-sensors:
+    driver: bridge
+    internal: true

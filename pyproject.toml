@@ -1,0 +1,19 @@
+[project]
+name = "sentinelx"
+version = "1.0.0"
+description = "SentinelX — AI-Assisted Cyber Defense, SIEM, Correlation, Threat Intelligence, SOAR & DFIR Platform"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+    "psutil>=6.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "detection/tests"]
+pythonpath = ["."]
+addopts = "-v"

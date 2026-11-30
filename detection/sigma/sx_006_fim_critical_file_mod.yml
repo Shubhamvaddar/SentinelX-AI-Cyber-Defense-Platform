@@ -1,0 +1,34 @@
+id: SX-RULE-006
+title: Critical File Integrity Violation
+status: stable
+description: Detects unauthorized modification, deletion, or hash mismatch on monitored security-sensitive files.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.95
+mitre:
+  tactic: Impact
+  technique: T1565.001
+detection:
+  any_of:
+    - event_type:
+        in:
+          - file_integrity_violation
+          - fim_modified
+          - fim_deleted
+          - syscheck_modified
+    - all_of:
+        - event_type:
+            in:
+              - file_modified
+              - file_created
+        - file_path:
+            contains_any:
+              - "/etc/passwd"
+              - "/etc/shadow"
+              - "/etc/sudoers"
+              - "/etc/ssh/sshd_config"
+              - "/etc/crontab"
+              - "sentinel_protected"
+falsepositives:
+  - Approved OS package upgrades or scheduled configuration management runs

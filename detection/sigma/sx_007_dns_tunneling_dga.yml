@@ -1,0 +1,32 @@
+id: SX-RULE-007
+title: Suspicious DNS Tunneling or High-Entropy DGA Query
+status: stable
+description: Detects DNS queries with anomalously high Shannon entropy or excessive subdomain length indicative of DNS tunneling or DGA.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 7
+confidence: 0.87
+mitre:
+  tactic: Command and Control
+  technique: T1071.004
+detection:
+  all_of:
+    - event_type:
+        in:
+          - dns_query
+          - zeek_dns
+          - suricata_dns
+          - dns_anomaly
+    - any_of:
+        - domain:
+            min_entropy: 3.55
+            min_length: 28
+        - domain:
+            min_length: 55
+        - domain:
+            contains_any:
+              - ".tunnel.test"
+              - ".exfil.test"
+              - ".dga.test"
+falsepositives:
+  - Content delivery network (CDN) or telemetry hashed subdomains

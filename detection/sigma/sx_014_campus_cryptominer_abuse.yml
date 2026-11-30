@@ -1,0 +1,32 @@
+id: SX-RULE-014
+title: Unauthorized Compute / Cryptomining Activity on Lab Server
+status: stable
+description: Detects cryptomining binaries, stratum pool URLs, or mining flags on student/research GPU compute hosts.
+author: SentinelX Campus SOC Profile
+severity: critical
+severity_score: 9
+confidence: 0.94
+mitre:
+  tactic: Impact
+  technique: T1496
+detection:
+  any_of:
+    - process_name:
+        contains_any:
+          - xmrig
+          - minerd
+          - cpuminer
+          - ethminer
+    - command_line:
+        contains_any:
+          - "stratum+tcp://"
+          - "stratum+ssl://"
+          - "--donate-level"
+          - "xmrig"
+          - "--algo=rx/0"
+    - domain:
+        contains_any:
+          - "pool.minexmr"
+          - "stratum.pool.test"
+falsepositives:
+  - Authorized blockchain or distributed-consensus research in an approved sandbox

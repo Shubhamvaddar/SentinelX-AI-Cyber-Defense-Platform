@@ -1,0 +1,28 @@
+%YAML 1.1
+---
+# SentinelX Suricata Lab Configuration
+vars:
+  address-groups:
+    HOME_NET: "[10.10.10.0/24,192.168.122.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            tagged-packets: yes
+        - dns:
+            query: yes
+            answer: yes
+        - http:
+            extended: yes
+        - tls:
+            extended: yes
+        - flow
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - local.rules

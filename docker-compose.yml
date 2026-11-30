@@ -1,0 +1,42 @@
+services:
+  sentinelx-backend:
+    build:
+      context: .
+      dockerfile: deployment/docker/Dockerfile.backend
+    container_name: sentinelx-backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SENTINELX_HOST: "0.0.0.0"
+      SENTINELX_PORT: "8000"
+      SENTINELX_DB_PATH: "/app/data/sentinelx.db"
+    volumes:
+      - sentinelx_data:/app/data
+      - ./incident-response/evidence:/app/incident-response/evidence
+    networks:
+      - sentinelx-lab-net
+    restart: unless-stopped
+
+  sentinelx-frontend:
+    build:
+      context: .
+      dockerfile: deployment/docker/Dockerfile.frontend
+    container_name: sentinelx-frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - sentinelx-backend
+    networks:
+      - sentinelx-lab-net
+    restart: unless-stopped
+
+volumes:
+  sentinelx_data:
+
+networks:
+  sentinelx-lab-net:
+    driver: bridge
+    internal: false

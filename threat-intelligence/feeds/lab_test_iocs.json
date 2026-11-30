@@ -1,0 +1,72 @@
+{
+  "feed_name": "sentinelx-lab-test-indicators",
+  "description": "Authorized, safe RFC 5737 / RFC 2606 / EICAR test indicators for isolated SentinelX lab validation.",
+  "indicators": [
+    {
+      "ioc_type": "ip",
+      "value": "198.51.100.44",
+      "threat_type": "ssh_bruteforce_scanner",
+      "source": "sentinelx-lab-feed",
+      "confidence": 0.94,
+      "severity": "high",
+      "ttl_days": 90,
+      "tags": ["bruteforce", "rfc5737-test"],
+      "description": "RFC 5737 TEST-NET-2 simulated external scanner IP"
+    },
+    {
+      "ioc_type": "ip",
+      "value": "203.0.113.66",
+      "threat_type": "c2_server_sim",
+      "source": "sentinelx-lab-feed",
+      "confidence": 0.96,
+      "severity": "critical",
+      "ttl_days": 90,
+      "tags": ["c2", "rfc5737-test"],
+      "description": "RFC 5737 TEST-NET-3 simulated C2 endpoint IP"
+    },
+    {
+      "ioc_type": "ip",
+      "value": "10.10.10.40",
+      "threat_type": "lab_red_team_simulator",
+      "source": "sentinelx-lab-inventory",
+      "confidence": 0.85,
+      "severity": "medium",
+      "ttl_days": 180,
+      "tags": ["lab-simulation", "kali"],
+      "description": "Designated Kali simulation host in isolated lab"
+    },
+    {
+      "ioc_type": "domain",
+      "value": "c2-sim.malicious.test",
+      "threat_type": "c2_domain_sim",
+      "source": "sentinelx-lab-feed",
+      "confidence": 0.95,
+      "severity": "critical",
+      "ttl_days": 90,
+      "tags": ["c2", "rfc2606-test"],
+      "description": "RFC 2606 .test reserved domain for simulated C2 detection"
+    },
+    {
+      "ioc_type": "domain",
+      "value": "exfil-node.tunnel.test",
+      "threat_type": "dns_exfil_sim",
+      "source": "sentinelx-lab-feed",
+      "confidence": 0.91,
+      "severity": "high",
+      "ttl_days": 90,
+      "tags": ["dns-tunnel", "rfc2606-test"],
+      "description": "RFC 2606 .test domain for DNS tunneling simulation"
+    },
+    {
+      "ioc_type": "hash",
+      "value": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "threat_type": "eicar_test_file",
+      "source": "standard-av-test",
+      "confidence": 0.99,
+      "severity": "high",
+      "ttl_days": 365,
+      "tags": ["eicar", "benign-test-signature"],
+      "description": "SHA-256 of the industry-standard benign EICAR anti-malware test string"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+id: SX-RULE-003
+title: Suspicious Privilege Escalation or Account Manipulation
+status: stable
+description: Detects unauthorized sudo escalation, passwd/useradd commands, or suspicious group membership modifications.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.88
+mitre:
+  tactic: Privilege Escalation
+  technique: T1548.003
+detection:
+  any_of:
+    - event_type:
+        in:
+          - privilege_escalation
+          - sudo_failure
+          - account_created
+          - group_membership_changed
+    - command_line:
+        contains_any:
+          - "usermod -aG sudo"
+          - "usermod -aG wheel"
+          - "visudo"
+          - "chmod u+s"
+          - "chmod 4755"
+          - "net localgroup administrators"
+          - "net user /add"
+  exclude:
+    username:
+      in:
+        - ansible_provisioner
+falsepositives:
+  - Approved system administration or provisioning maintenance window

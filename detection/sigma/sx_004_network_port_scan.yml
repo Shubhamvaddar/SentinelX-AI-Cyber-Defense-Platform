@@ -1,0 +1,37 @@
+id: SX-RULE-004
+title: Network Port Scan & Service Reconnaissance
+status: stable
+description: Detects rapid connection attempts across 8 or more distinct destination ports from a single source IP or IDS scan signature.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 7
+confidence: 0.90
+mitre:
+  tactic: Discovery
+  technique: T1046
+detection:
+  any_of:
+    - event_type:
+        in:
+          - port_scan
+          - ids_scan_alert
+    - all_of:
+        - event_type:
+            in:
+              - network_connection
+              - firewall_drop
+              - zeek_conn
+              - suricata_flow
+        - aggregation:
+            type: distinct_threshold
+            group_by:
+              - source_ip
+            distinct_field: dest_port
+            threshold: 8
+            timeframe_seconds: 60
+  exclude:
+    source_ip:
+      in:
+        - 10.10.10.254
+falsepositives:
+  - Authorized vulnerability scanner during scheduled scan window

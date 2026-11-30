@@ -1,0 +1,30 @@
+id: SX-RULE-013
+title: Campus Phishing or Lookalike Domain Resolution
+status: stable
+description: Detects DNS queries or HTTP requests targeting typosquatted lookalike domains mimicking institutional domains (e.g., iiitdwd lookalikes).
+author: SentinelX Campus SOC Profile
+severity: high
+severity_score: 8
+confidence: 0.91
+mitre:
+  tactic: Initial Access
+  technique: T1566.002
+detection:
+  all_of:
+    - event_type:
+        in:
+          - dns_query
+          - zeek_dns
+          - suricata_dns
+          - zeek_http
+          - suricata_http
+    - any_of:
+        - domain:
+            regex: "(?i)(iiitdwd[-_]|sso-iiitdwd|iiitdwd\\.ac\\.in[-.]|iiitdwd\\.phish|iiitdwd.*\\.test$)"
+        - url:
+            regex: "(?i)(iiitdwd[-_]|sso-iiitdwd)"
+  exclude:
+    domain:
+      regex: "(?i)^([a-z0-9-]+\\.)*iiitdwd\\.ac\\.in$"
+falsepositives:
+  - Authorized security awareness training simulations

@@ -1,0 +1,30 @@
+id: SX-RULE-002
+title: Successful Login Following Repeated Authentication Failures
+status: stable
+description: Correlates a successful login event after 3 or more recent failures from the same source IP or user.
+author: SentinelX Detection Engineering
+severity: critical
+severity_score: 9
+confidence: 0.96
+mitre:
+  tactic: Initial Access
+  technique: T1078
+detection:
+  match:
+    event_type:
+      in:
+        - authentication_success
+        - ssh_accepted_login
+        - windows_logon_success
+  sequence:
+    prior_event_types:
+      - authentication_failure
+      - ssh_failed_login
+      - windows_failed_logon
+    min_prior_count: 3
+    match_on:
+      - source_ip
+      - host
+    timeframe_seconds: 300
+falsepositives:
+  - Administrator eventually entering correct password after multiple typos

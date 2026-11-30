@@ -1,0 +1,32 @@
+id: SX-RULE-001
+title: SSH & Authentication Brute-Force Attempt
+status: stable
+description: Detects repeated failed authentication attempts from the same source IP within 60 seconds.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 7
+confidence: 0.92
+mitre:
+  tactic: Credential Access
+  technique: T1110.001
+detection:
+  match:
+    event_type:
+      in:
+        - authentication_failure
+        - ssh_failed_login
+        - windows_failed_logon
+  exclude:
+    username:
+      in:
+        - healthcheck_svc
+  aggregation:
+    type: threshold
+    group_by:
+      - host
+      - source_ip
+    threshold: 5
+    timeframe_seconds: 60
+falsepositives:
+  - Legitimate user mistyping password rapidly
+  - Misconfigured automation service account

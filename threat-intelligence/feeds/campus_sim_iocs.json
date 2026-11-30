@@ -1,0 +1,39 @@
+{
+  "feed_name": "sentinelx-campus-sim-indicators",
+  "description": "Isolated RFC 5737 / RFC 2606 indicators for Campus SOC offline simulation (no live institutional infrastructure).",
+  "indicators": [
+    {
+      "ioc_type": "ip",
+      "value": "198.51.100.77",
+      "threat_type": "campus_portal_scanner_sim",
+      "source": "sentinelx-campus-sim",
+      "confidence": 0.92,
+      "severity": "high",
+      "ttl_days": 90,
+      "tags": ["campus-sim", "rfc5737-test"],
+      "description": "RFC 5737 TEST-NET-2 simulated external credential-stuffing source"
+    },
+    {
+      "ioc_type": "domain",
+      "value": "iiitdwd-ac-in-login.phish.test",
+      "threat_type": "institutional_typosquat_sim",
+      "source": "sentinelx-campus-sim",
+      "confidence": 0.95,
+      "severity": "critical",
+      "ttl_days": 90,
+      "tags": ["campus-sim", "typosquat", "rfc2606-test"],
+      "description": "RFC 2606 .test lookalike phishing simulation domain"
+    },
+    {
+      "ioc_type": "domain",
+      "value": "stratum.pool.test",
+      "threat_type": "cryptominer_pool_sim",
+      "source": "sentinelx-campus-sim",
+      "confidence": 0.93,
+      "severity": "high",
+      "ttl_days": 90,
+      "tags": ["campus-sim", "cryptojacking", "rfc2606-test"],
+      "description": "RFC 2606 .test simulated mining pool endpoint"
+    }
+  ]
+}

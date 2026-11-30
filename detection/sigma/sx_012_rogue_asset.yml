@@ -1,0 +1,19 @@
+id: SX-RULE-012
+title: Unauthorized or Rogue Asset Discovered in Lab Subnet
+status: stable
+description: Triggers when asset discovery identifies an unrecognized or unauthorized IP/MAC address on the monitored network.
+author: SentinelX Detection Engineering
+severity: medium
+severity_score: 6
+confidence: 0.86
+mitre:
+  tactic: Initial Access
+  technique: T1200
+detection:
+  match:
+    event_type:
+      in:
+        - unknown_asset_detected
+        - rogue_device
+falsepositives:
+  - Newly provisioned lab VM pending asset inventory approval

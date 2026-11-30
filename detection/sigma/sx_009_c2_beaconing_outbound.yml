@@ -1,0 +1,50 @@
+id: SX-RULE-009
+title: Outbound C2 Beaconing or Threat-Intel Matched Connection
+status: stable
+description: Detects periodic outbound connections on uncommon ports or communications matching threat intelligence indicators.
+author: SentinelX Detection Engineering
+severity: critical
+severity_score: 9
+confidence: 0.93
+mitre:
+  tactic: Command and Control
+  technique: T1071.001
+detection:
+  any_of:
+    - event_type:
+        in:
+          - c2_beacon
+          - ioc_connection
+    - all_of:
+        - event_type:
+            in:
+              - network_connection
+              - zeek_conn
+              - suricata_http
+        - dest_port:
+            in:
+              - 4444
+              - 1337
+              - 8443
+              - 9001
+              - 31337
+    - all_of:
+        - event_type:
+            in:
+              - network_connection
+              - zeek_conn
+              - suricata_flow
+        - aggregation:
+            type: threshold
+            group_by:
+              - host
+              - dest_ip
+            threshold: 6
+            timeframe_seconds: 120
+        - dest_port:
+            in:
+              - 8081
+              - 8888
+              - 9999
+falsepositives:
+  - Internal developer mock server running on test ports

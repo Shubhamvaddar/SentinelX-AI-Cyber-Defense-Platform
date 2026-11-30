@@ -1,0 +1,19 @@
+# SentinelX Linux Auditd Rules
+# Deploy to /etc/audit/rules.d/sentinelx.rules
+
+# Monitor identity and authentication database changes
+-w /etc/passwd -p wa -k sentinelx_identity
+-w /etc/shadow -p wa -k sentinelx_identity
+-w /etc/group -p wa -k sentinelx_identity
+-w /etc/sudoers -p wa -k sentinelx_priv_esc
+-w /etc/sudoers.d/ -p wa -k sentinelx_priv_esc
+
+# Monitor SSH server configuration and persistence paths
+-w /etc/ssh/sshd_config -p wa -k sentinelx_ssh_config
+-w /etc/crontab -p wa -k sentinelx_persistence
+-w /etc/cron.d/ -p wa -k sentinelx_persistence
+-w /etc/systemd/system/ -p wa -k sentinelx_persistence
+
+# Monitor privilege escalation executions
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/sudo -k sentinelx_sudo_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/usermod -k sentinelx_account_mod

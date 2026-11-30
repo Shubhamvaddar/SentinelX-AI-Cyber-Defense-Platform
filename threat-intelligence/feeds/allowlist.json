@@ -1,0 +1,41 @@
+{
+  "description": "False-positive allowlist for trusted infrastructure and benign baseline indicators.",
+  "indicators": [
+    {
+      "ioc_type": "ip",
+      "value": "127.0.0.1",
+      "threat_type": "allowlisted_loopback",
+      "source": "sentinelx-allowlist",
+      "confidence": 1.0,
+      "severity": "low",
+      "ttl_days": 3650,
+      "is_allowlisted": true,
+      "tags": ["allowlist", "loopback"],
+      "description": "Local loopback interface"
+    },
+    {
+      "ioc_type": "ip",
+      "value": "10.10.10.10",
+      "threat_type": "allowlisted_soc_server",
+      "source": "sentinelx-allowlist",
+      "confidence": 1.0,
+      "severity": "low",
+      "ttl_days": 3650,
+      "is_allowlisted": true,
+      "tags": ["allowlist", "soc-core"],
+      "description": "SentinelX SOC management host"
+    },
+    {
+      "ioc_type": "domain",
+      "value": "updates.fedoraproject.org",
+      "threat_type": "allowlisted_os_updates",
+      "source": "sentinelx-allowlist",
+      "confidence": 1.0,
+      "severity": "low",
+      "ttl_days": 3650,
+      "is_allowlisted": true,
+      "tags": ["allowlist", "fedora"],
+      "description": "Legitimate Fedora OS package mirror"
+    }
+  ]
+}

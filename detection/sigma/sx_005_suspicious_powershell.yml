@@ -1,0 +1,47 @@
+id: SX-RULE-005
+title: Suspicious PowerShell or Encoded Command Execution
+status: stable
+description: Detects obfuscated, encoded, or download-cradle PowerShell / shell execution from Sysmon or EDR logs.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.94
+mitre:
+  tactic: Execution
+  technique: T1059.001
+detection:
+  any_of:
+    - all_of:
+        - process_name:
+            contains_any:
+              - powershell
+              - pwsh
+              - cmd.exe
+        - command_line:
+            contains_any:
+              - "-EncodedCommand"
+              - "-enc "
+              - "FromBase64String"
+              - "Invoke-Expression"
+              - "IEX("
+              - "DownloadString"
+              - "Invoke-WebRequest"
+              - "Bypass"
+    - all_of:
+        - parent_process:
+            contains_any:
+              - winword.exe
+              - excel.exe
+              - outlook.exe
+        - process_name:
+            contains_any:
+              - powershell
+              - cmd.exe
+              - wscript.exe
+    - command_line:
+        contains_any:
+          - "bash -i >& /dev/tcp/"
+          - "nc -e /bin/sh"
+          - "python3 -c 'import socket"
+falsepositives:
+  - Signed IT deployment scripts using encoded payloads

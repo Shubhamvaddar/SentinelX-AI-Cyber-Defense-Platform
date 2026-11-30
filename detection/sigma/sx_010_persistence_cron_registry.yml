@@ -1,0 +1,31 @@
+id: SX-RULE-010
+title: Persistence Mechanism Creation (Cron / Systemd / Registry Run)
+status: stable
+description: Detects scheduled task, cron job, systemd unit, or Windows Run key persistence creation.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.89
+mitre:
+  tactic: Persistence
+  technique: T1053.003
+detection:
+  any_of:
+    - event_type:
+        in:
+          - persistence_created
+          - cron_modified
+          - registry_run_key
+    - file_path:
+        contains_any:
+          - "/etc/cron"
+          - "/var/spool/cron"
+          - "/etc/systemd/system/"
+          - "CurrentVersion\\Run"
+    - command_line:
+        contains_any:
+          - "crontab -"
+          - "schtasks /create"
+          - "reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+falsepositives:
+  - Legitimate software installers or scheduled backup tasks

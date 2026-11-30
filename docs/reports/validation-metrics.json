@@ -1,0 +1,124 @@
+{
+  "scenarios_total": 8,
+  "scenarios_detected": 8,
+  "detection_rate": 1.0,
+  "benign_events_tested": 20,
+  "false_positives": 0,
+  "false_positive_rate": 0.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "median_detection_latency_ms": 0.197,
+  "p95_detection_latency_ms": 0.652,
+  "total_events_benchmarked": 59,
+  "ingestion_throughput_eps": 2311.2,
+  "correlation_accuracy": 1.0,
+  "soar_response_succeeded": true,
+  "soar_response_latency_ms": 0.354,
+  "dfir_integrity_verified": true,
+  "process_rss_mb": 40.05,
+  "scenario_breakdown": [
+    {
+      "scenario": "A_ssh_brute_force",
+      "events": 6,
+      "detected": true,
+      "alerts_count": 2,
+      "rules_triggered": [
+        "SX-RULE-001",
+        "SX-RULE-IOC"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": true,
+      "processing_ms": 3.787
+    },
+    {
+      "scenario": "B_network_recon",
+      "events": 11,
+      "detected": true,
+      "alerts_count": 2,
+      "rules_triggered": [
+        "SX-RULE-004",
+        "SX-RULE-IOC"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": true,
+      "processing_ms": 5.427
+    },
+    {
+      "scenario": "C_suspicious_powershell",
+      "events": 1,
+      "detected": true,
+      "alerts_count": 1,
+      "rules_triggered": [
+        "SX-RULE-005"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": false,
+      "processing_ms": 0.766
+    },
+    {
+      "scenario": "D_file_integrity_violation",
+      "events": 1,
+      "detected": true,
+      "alerts_count": 1,
+      "rules_triggered": [
+        "SX-RULE-006"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": false,
+      "processing_ms": 0.472
+    },
+    {
+      "scenario": "E_suspicious_dns",
+      "events": 1,
+      "detected": true,
+      "alerts_count": 1,
+      "rules_triggered": [
+        "SX-RULE-007"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": false,
+      "processing_ms": 1.039
+    },
+    {
+      "scenario": "F_multi_stage_killchain",
+      "events": 16,
+      "detected": true,
+      "alerts_count": 5,
+      "rules_triggered": [
+        "SX-RULE-001",
+        "SX-RULE-002",
+        "SX-RULE-004",
+        "SX-RULE-010",
+        "SX-RULE-IOC"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": true,
+      "processing_ms": 8.018
+    },
+    {
+      "scenario": "G_web_sqli",
+      "events": 1,
+      "detected": true,
+      "alerts_count": 1,
+      "rules_triggered": [
+        "SX-RULE-008"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": false,
+      "processing_ms": 0.768
+    },
+    {
+      "scenario": "H_cloud_iam",
+      "events": 2,
+      "detected": true,
+      "alerts_count": 1,
+      "rules_triggered": [
+        "SX-RULE-011"
+      ],
+      "incidents_count": 1,
+      "is_multi_stage": false,
+      "processing_ms": 1.058
+    }
+  ]
+}

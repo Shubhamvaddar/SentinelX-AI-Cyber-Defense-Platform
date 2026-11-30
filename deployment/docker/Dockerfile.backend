@@ -1,0 +1,27 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend ./backend
+COPY detection ./detection
+COPY collectors ./collectors
+COPY threat-intelligence ./threat-intelligence
+COPY incident-response ./incident-response
+COPY ai-analyst ./ai-analyst
+COPY tests ./tests
+COPY pyproject.toml .
+
+ENV SENTINELX_HOST=0.0.0.0
+ENV SENTINELX_PORT=8000
+ENV SENTINELX_DB_PATH=/app/data/sentinelx.db
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

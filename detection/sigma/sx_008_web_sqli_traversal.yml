@@ -1,0 +1,23 @@
+id: SX-RULE-008
+title: Web Application Exploitation Probe (SQLi / Path Traversal / RCE)
+status: stable
+description: Detects HTTP requests containing SQL injection, directory traversal, or command injection payloads.
+author: SentinelX Detection Engineering
+severity: high
+severity_score: 8
+confidence: 0.91
+mitre:
+  tactic: Initial Access
+  technique: T1190
+detection:
+  any_of:
+    - url:
+        regex: "(?i)(union\\s+select|or\\s+1=1|\\.\\./\\.\\./|/etc/passwd|cmd=|xp_cmdshell|<script>)"
+    - command_line:
+        regex: "(?i)(union\\s+select|\\.\\./\\.\\./etc/passwd)"
+    - event_type:
+        in:
+          - web_attack
+          - sqli_attempt
+falsepositives:
+  - Authorized DAST testing in isolated lab

@@ -1,0 +1,12 @@
+# SentinelX Custom Suricata Rules for Isolated Lab Monitoring
+# Deploy to /etc/suricata/rules/local.rules
+
+alert tcp any any -> $HOME_NET any (msg:"SENTINELX Potential TCP Port Scan Detected"; flags:S; threshold: type threshold, track by_src, count 10, seconds 30; classtype:attempted-recon; sid:9000001; rev:1; metadata:mitre_tactic Discovery, mitre_technique T1046;)
+
+alert ssh any any -> $HOME_NET 22 (msg:"SENTINELX High-Frequency SSH Connection Burst"; flow:to_server; threshold: type threshold, track by_src, count 6, seconds 60; classtype:attempted-admin; sid:9000002; rev:1; metadata:mitre_tactic Credential_Access, mitre_technique T1110.001;)
+
+alert http any any -> $HOME_NET any (msg:"SENTINELX Web SQL Injection Probe"; flow:to_server,established; http.uri; pcre:"/(union\s+select|or\s+1=1|\.\.\/\.\.\/|\/etc\/passwd)/i"; classtype:web-application-attack; sid:9000003; rev:1; metadata:mitre_tactic Initial_Access, mitre_technique T1190;)
+
+alert dns any any -> any 53 (msg:"SENTINELX Suspicious DNS Tunnel Test Domain"; dns.query; content:".tunnel.test"; nocase; classtype:trojan-activity; sid:9000004; rev:1; metadata:mitre_tactic Command_and_Control, mitre_technique T1071.004;)
+
+alert tcp $HOME_NET any -> any [4444,1337,31337] (msg:"SENTINELX Suspicious Outbound C2 Port Activity"; flow:to_server,established; classtype:trojan-activity; sid:9000005; rev:1; metadata:mitre_tactic Command_and_Control, mitre_technique T1071.001;)

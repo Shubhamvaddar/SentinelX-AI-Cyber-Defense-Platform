@@ -1,0 +1,55 @@
+<!-- SentinelX Custom Wazuh Detection Rules (Deploy to /var/ossec/etc/rules/local_rules.xml) -->
+<group name="sentinelx,local,syslog,sshd,">
+
+  <rule id="100101" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5716</if_matched_sid>
+    <same_source_ip />
+    <description>SentinelX: SSH Brute Force detected (5+ failures within 60s from same source IP).</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,</group>
+  </rule>
+
+  <rule id="100102" level="12" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100101</if_matched_sid>
+    <same_source_ip />
+    <description>SentinelX: Successful SSH authentication following brute-force activity.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,compromise_indicator,</group>
+  </rule>
+
+  <rule id="100103" level="10">
+    <if_sid>5402</if_sid>
+    <match>usermod|visudo|chmod u+s|/etc/sudoers</match>
+    <description>SentinelX: Suspicious privilege escalation or sudoers modification.</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>privilege_escalation,</group>
+  </rule>
+
+  <rule id="100104" level="10">
+    <if_sid>550</if_sid>
+    <match>/etc/passwd|/etc/shadow|/etc/ssh/sshd_config|/etc/crontab</match>
+    <description>SentinelX: Critical system file integrity violation detected via Wazuh FIM.</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>syscheck,fim_critical,</group>
+  </rule>
+
+  <rule id="100105" level="11">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-EncodedCommand|-enc\s+|FromBase64String|DownloadString|Invoke-Expression)</field>
+    <description>SentinelX: Encoded or suspicious PowerShell execution detected via Sysmon.</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>sysmon,execution,powershell,</group>
+  </rule>
+
+</group>
